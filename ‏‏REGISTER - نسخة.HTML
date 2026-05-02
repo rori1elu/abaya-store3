@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>متجر العبايات</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #fff0f5;
+  text-align: center;
+}
+
+h1 {
+  margin: 20px;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  width: 200px;
+  box-shadow: 0 0 10px #ddd;
+}
+
+img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #ff9aa2;
+  color: white;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🖤 متجر العبايات</h1>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf">
+<h3>عباية كلاسيك</h3>
+<p>200 ريال</p>
+<button onclick="add('عباية كلاسيك')">إضافة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03">
+<h3>عباية فخمة</h3>
+<p>350 ريال</p>
+<button onclick="add('عباية فخمة')">إضافة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1593032465171-8f2c6c8d76b9">
+<h3>عباية سوداء</h3>
+<p>250 ريال</p>
+<button onclick="add('عباية سوداء')">إضافة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1618354691438-25bc04584c23">
+<h3>عباية ناعمة</h3>
+<p>300 ريال</p>
+<button onclick="add('عباية ناعمة')">إضافة</button>
+</div>
+
+</div>
+
+<br>
+<button onclick="goCart()">🛒 عرض السلة</button>
+
+<script>
+function add(item){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(item);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("تمت الإضافة 💖");
+}
+
+function goCart(){
+  window.location.href = "cart.html";
+}
+</script>
+
+</body>
+</html>
